@@ -241,8 +241,7 @@ const data = {
   participants: participants
 };
 
-fetch('https://script.google.com/macros/s/AKfycbEX95KRfrZNv-JYxzx_clshxlOdgEwHyzefn9i2jhVrn5xYkjbcEEplwTbYwltw4iw/exec',{
-  method:'POST',
+fetch('https://script.google.com/macros/s/AKfycbyhGH1ETVuF7SYBVeiOGlR3FbRf5DALdGOC5Z27XIoVQNpgaHCliyzr8bQ1QioIhuwu/exec',{  method:'POST',
   body:JSON.stringify(data)
 })
 .then(response => response.text())
