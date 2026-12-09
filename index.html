@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCT Room Booking</title>
+
+<style>
+
+body{
+font-family:Segoe UI,Arial;
+background:#f5f6fa;
+margin:0;
+}
+
+.header{
+background:#005fb8;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.room-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.capacity{
+color:#666;
+margin:10px 0;
+}
+
+.available{
+color:green;
+font-weight:bold;
+}
+
+button{
+background:#005fb8;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+width:100%;
+}
+
+.modal{
+display:none;
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+}
+
+.form{
+background:white;
+max-width:500px;
+margin:50px auto;
+padding:20px;
+border-radius:10px;
+}
+
+input,select,textarea{
+width:100%;
+margin-top:10px;
+padding:10px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="header">
+<h1>TCT Meeting Room Booking</h1>
+</div>
+
+<div class="container">
+
+<h2>Floor 6</h2>
+
+<div class="room-grid">
+
+<div class="card">
+<h3>Meeting A</h3>
+<div class="capacity">Capacity: 10</div>
+<div class="available">Available</div>
+<br>
+<button onclick="openForm('Meeting A')">Book Room</button>
+</div>
+
+<div class="card">
+<h3>Meeting B</h3>
+<div class="capacity">Capacity: 10</div>
+<div class="available">Available</div>
+<br>
+<button onclick="openForm('Meeting B')">Book Room</button>
+</div>
+
+<div class="card">
+<h3>Training A</h3>
+<div class="capacity">Capacity: 20</div>
+<div class="available">Available</div>
+<br>
+<button onclick="openForm('Training A')">Book Room</button>
+</div>
+
+<div class="card">
+<h3>Training B</h3>
+<div class="capacity">Capacity: 20</div>
+<div class="available">Available</div>
+<br>
+<button onclick="openForm('Training B')">Book Room</button>
+</div>
+
+<div class="card">
+<h3>Coaching B</h3>
+<div class="capacity">Capacity: 4</div>
+<div class="available">Available</div>
+<br>
+<button onclick="openForm('Coaching B')">Book Room</button>
+</div>
+
+<div class="card">
+<h3>Coaching C</h3>
+<div class="capacity">Capacity: 4</div>
+<div class="available">Available</div>
+<br>
+<button onclick="openForm('Coaching C')">Book Room</button>
+</div>
+
+</div>
+
+<h2>Floor 1</h2>
+
+<div class="room-grid">
+
+<div class="card">
+<h3>Training C</h3>
+<div class="capacity">Capacity: 30</div>
+<div class="available">Available</div>
+<br>
+<button onclick="openForm('Training C')">Book Room</button>
+</div>
+
+</div>
+
+</div>
+
+<div class="modal" id="bookingModal">
+
+<div class="form">
+
+<h2 id="roomTitle"></h2>
+
+<input placeholder="Name">
+
+<select>
+<option>Operations</option>
+<option>Training</option>
+<option>QA</option>
+<option>WFM</option>
+<option>HR</option>
+<option>Management</option>
+<option>IT</option>
+</select>
+
+<input type="date">
+
+<input type="time">
+
+<input type="time">
+
+<input type="number" placeholder="Participants">
+
+<textarea placeholder="Purpose"></textarea>
+
+<br><br>
+
+<button onclick="submitBooking()">Submit Booking</button>
+
+</div>
+
+</div>
+
+<script>
+
+function openForm(room){
+document.getElementById('bookingModal').style.display='block';
+document.getElementById('roomTitle').innerText='Booking : '+room;
+}
+
+function submitBooking(){
+alert('Booking submitted successfully');
+document.getElementById('bookingModal').style.display='none';
+}
+
+</script>
+
+</body>
+</html>
