@@ -208,8 +208,53 @@ document.getElementById('roomTitle').innerText='Booking : '+room;
 }
 
 function submitBooking(){
-alert('Booking submitted successfully');
-document.getElementById('bookingModal').style.display='none';
+
+const employee =
+document.querySelector('input').value;
+
+const department =
+document.querySelector('select').value;
+
+const room =
+document.getElementById('roomTitle')
+.innerText.replace('Booking : ','').trim();
+
+const date =
+document.querySelector('input[type="date"]').value;
+
+const startTime =
+document.querySelectorAll('input[type="time"]')[0].value;
+
+const endTime =
+document.querySelectorAll('input[type="time"]')[1].value;
+
+const participants =
+document.querySelector('input[type="number"]').value;
+
+const data = {
+  name: employee,
+  department: department,
+  room: room,
+  date: date,
+  startTime: startTime,
+  endTime: endTime,
+  participants: participants
+};
+
+fetch('https://script.google.com/macros/s/AKfycbEX95KRfrZNv-JYxzx_clshxlOdgEwHyzefn9i2jhVrn5xYkjbcEEplwTbYwltw4iw/exec',{
+  method:'POST',
+  body:JSON.stringify(data)
+})
+.then(response => response.text())
+.then(result => {
+    alert('Booking Saved Successfully');
+    document.getElementById('bookingModal').style.display='none';
+})
+.catch(error => {
+    console.error(error);
+    alert('Error Saving Booking');
+});
+
 }
 
 </script>
